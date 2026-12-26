@@ -1,71 +1,52 @@
-# Слабые технологические сигналы
+**English** · [Русский](README.ru.md)
 
-Решение команды **«Квадрицепс»** кейса Газпромбанк.Тех. Команда — финалист хакатона
-«Лидеры цифровой трансформации 2026».
+# Early technology signals
 
-Комплекс помогает находить ранние технологии и оценивать, какие направления стоит изучить подробнее.
-Пользователь задаёт тему и получает карточки технологий с объяснениями и ссылками на источники.
-Все действия выполняются в браузере.
+Which emerging technologies deserve a closer look? Enter a topic to get up to **15 technology cards**. Each card links a claim to the material behind it so an analyst can assess the evidence before recommending further research.
 
-## Команда
+[Short demo · WebM](docs/demo-adhd.webm?raw=1) · [Full demo · WebM](docs/demo-full.webm?raw=1) · [Slides · PDF, Russian](docs/presentation.pdf) · [Architecture diagram](docs/architecture.png)
 
-1. Максим Клещенок.
-2. Рустам Сахабутдинов.
-3. Роман Громов.
+**Finalist, Leaders of Digital Transformation 2026** · Gazprombank.Tech challenge  
+Team Kvadriceps — Maksim Kleshchenok, Rustam Sakhabutdinov and Roman Gromov.
 
-## Как открыть готовое решение
+## Check a signal
 
-Решение уже развёрнуто на стенде. Чтобы посмотреть его вживую, зайдите по
-IP-адресу с админ-доступом к платформе.
+1. Search a field such as energy storage. Open one technology card and find the passage cited for its main claim.
+2. Follow the source link. Compare the wording, publication date and scope with the claim. Check whether a second source is an independent study or another version of the same paper.
+3. Review the score and coverage warnings. Missing source data and a search that found zero papers have different meanings. If the available evidence is weak, flag the idea for follow-up.
 
-> IP-адрес и пароль администратора переданы в составе сданных материалов и в
-> этом репозитории по соображениям безопасности не публикуются — возьмите
-> реквизиты оттуда и войдите.
+The radar groups research across **37 industries**. The map shows research activity and early funding by country. Analysts can follow a topic, search uploaded documents and export a briefing. The score helps prioritize review. It can mistake publicity for an emerging trend, and the team did not have independent expert labels for negative examples.
 
-## Демо
+## How it works
 
-**Полная демонстрация**
+The Go services collect papers, preprints, patents and news, then remove duplicate records before counting publications. A [logistic regression model](scripts/weak-signal/train.py) combines publication history, research activity, discussion and technology maturity. A separate check evaluates the citations. The [source coverage tests](backend/main-service/internal/application/trend_live_source_coverage_test.go) cover cases where one catalog misses research indexed elsewhere.
 
-https://github.com/user-attachments/assets/1dc35aa5-ad85-4944-aace-6156bc91eb64
+[![How the React dashboard, collection services, models and data stores connect](docs/architecture.png)](docs/ARCHITECTURE.md)
 
-[Скачать полную демонстрацию (WebM)](docs/demo-full.webm?raw=1)
+## Run the radar without a local GPU
 
-**Короткая демонстрация**
+Use Git, Make, Python 3, Docker 24+ and Docker Compose 2.24.4+. This mode still needs an OpenAI-compatible text generation endpoint to write cards and internet access to collect sources. From the repository root, prepare the configuration.
 
-https://github.com/user-attachments/assets/7d50e713-bb62-438d-9085-8742f0383184
+```bash
+make env
+```
 
-[Скачать короткую демонстрацию (WebM)](docs/demo-adhd.webm?raw=1)
+In `infra/.env`, set `VLLM_URL` to the server base URL without `/v1`, set `VLLM_MODEL` and supply `VLLM_API_KEY` if required. Keep this file private. Then run the following.
 
-## Что умеет система
+```bash
+make laptop
+make ps
+```
 
-- Находит научные публикации, препринты, патенты и новости по любой теме — от ИИ до медицины, химии и сельского хозяйства.
-- За 3–4 минуты собирает 15 карточек технологий с описанием, преимуществами, примерами и цитатами источников.
-- Показывает оценку технологии, источники и ограничения собранных данных.
-- Ведёт радар направлений: слабые сигналы есть в каждой из 37 отраслей.
-- Показывает на карте мира, где растут исследования и куда идут ранние деньги инвесторов.
-- Позволяет выгрузить результаты, искать по своим документам и готовить гипотезы.
-- Следит за выбранными направлениями, готовит справку руководителю в Word и проверяет модель на
-  эталоне организаторов.
+Open [the dashboard](http://localhost:5173) using the local account configured in `infra/.env`. On a fresh installation, search can return HTTP 503 while collectors build the first snapshot. Use `make logs` to check their progress and `make down` to stop the services. For the full document-processing stack, follow the deployment guide. The GPU configuration requires NVIDIA Container Toolkit.
 
-## Что нового после первой сдачи
+<a id="документация"></a>
 
-- **Карта мира** — где по странам растут исследования и куда идут ранние деньги.
-- **Ранние деньги** — раунды, гранты и акселераторы из открытых реестров и лент, справочник почти
-  30 тысяч фондов и ангельских сетей.
-- **Источники из всех 37 отраслей** — препринты bioRxiv, medRxiv и ChemRxiv, Crossref, Europe PMC
-  и панель почти из 300 отраслевых источников; слабые сигналы теперь есть в каждой отрасли.
-- **Быстрый живой поиск** — 15 технологий с дописанными карточками за 3–4 минуты.
+## Documentation
 
-## Архитектура
+The guides and slides are in Russian.
 
-![Архитектура комплекса: основные сервисы и связи](docs/architecture.png)
-
-## Документация
-
-Все материалы собраны в папке [docs](docs/) а также на [я.диск](https://disk.yandex.ru/d/cPSGvaNNZf0CeA).
-
-- [Руководство пользователя (PDF)](docs/user_guide.pdf) — страницы, кнопки и работа с результатами.
-- [Руководство по развёртыванию (PDF)](docs/deployment_guide.pdf) — запуск Docker, ключи API и подключение моделей.
-- [Зависимости](docs/DEPENDENCIES.md) — необходимые компоненты и версии.
-- [Архитектура](docs/ARCHITECTURE.md) — обработка данных, оценка технологий и общая схема.
-- [Презентация (PDF)](docs/presentation.pdf) — краткое знакомство с комплексом.
+- [User guide · PDF](docs/user_guide.pdf) · [Deployment guide · PDF](docs/deployment_guide.pdf)
+- [Architecture and model limitations](docs/ARCHITECTURE.md) · [Dependencies](docs/DEPENDENCIES.md)
+- [Build and launch commands](Makefile) · [Docker Compose](infra/docker-compose.yml) · [Laptop configuration](infra/docker-compose.laptop.yml)
+- [All project documents](docs/) · [Additional materials on Yandex Disk](https://disk.yandex.ru/d/cPSGvaNNZf0CeA)
