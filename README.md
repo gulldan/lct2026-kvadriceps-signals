@@ -9,7 +9,7 @@ Where is research picking up, and where are investors putting money? Our technol
 **How to read the map.** Blue means publications are growing, orange means they are declining. Taller purple markers indicate more funding events. In the [test data shown here](frontend/tests/fixtures/trend-live-world.json), the first row pairs **13 publications** on long-duration energy storage with **2 funding events**.
 
 **Finalist, Leaders of Digital Transformation 2026** · Gazprombank.Tech challenge  
-Team Kvadriceps — Maksim Kleshchenok, Rustam Sakhabutdinov and Roman Gromov.
+[Team Kvadriceps, slide 14](https://github.com/gulldan/lct2026-kvadriceps-signals/blob/401396c2554e98bb6a83a188ac4502ea7444e330/docs/presentation.pdf#page=14) — Maksim Kleshchenok (MLOps architecture), Rustam Sakhabutdinov (ML engineering) and Roman Gromov (product and ML engineering).
 
 [Short demo · WebM](docs/demo-adhd.webm?raw=1) · [Full demo · WebM](docs/demo-full.webm?raw=1) · [Slides · PDF, Russian](docs/presentation.pdf) · [Architecture diagram](docs/architecture.png)
 
