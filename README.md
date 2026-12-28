@@ -2,26 +2,28 @@
 
 # Early technology signals
 
-Which emerging technologies deserve a closer look? Enter a topic to get up to **15 technology cards**. Each card links a claim to the material behind it so an analyst can assess the evidence before recommending further research.
+Where is research picking up, and where are investors putting money? Our technology radar lets analysts compare publication trends and early funding across **37 industries**.
 
-[Short demo · WebM](docs/demo-adhd.webm?raw=1) · [Full demo · WebM](docs/demo-full.webm?raw=1) · [Slides · PDF, Russian](docs/presentation.pdf) · [Architecture diagram](docs/architecture.png)
+![The world map shows publication growth by country and funding activity by region. A table lists the counts for each technology.](docs/preview/research-map.png)
+
+**How to read the map.** Blue means publications are growing, orange means they are declining. Taller purple markers indicate more funding events. In the [test data shown here](frontend/tests/fixtures/trend-live-world.json), the first row pairs **13 publications** on long-duration energy storage with **2 funding events**.
 
 **Finalist, Leaders of Digital Transformation 2026** · Gazprombank.Tech challenge  
 Team Kvadriceps — Maksim Kleshchenok, Rustam Sakhabutdinov and Roman Gromov.
 
+[Short demo · WebM](docs/demo-adhd.webm?raw=1) · [Full demo · WebM](docs/demo-full.webm?raw=1) · [Slides · PDF, Russian](docs/presentation.pdf) · [Architecture diagram](docs/architecture.png)
+
 ## Check a signal
 
-1. Search a field such as energy storage. Open one technology card and find the passage cited for its main claim.
+1. Search a field such as energy storage to get up to **15 technology cards**. Open one and find the passage cited for its main claim.
 2. Follow the source link. Compare the wording, publication date and scope with the claim. Check whether a second source is an independent study or another version of the same paper.
 3. Review the score and coverage warnings. Missing source data and a search that found zero papers have different meanings. If the available evidence is weak, flag the idea for follow-up.
 
-The radar groups research across **37 industries**. The map shows research activity and early funding by country. Analysts can follow a topic, search uploaded documents and export a briefing. The score helps prioritize review. It can mistake publicity for an emerging trend, and the team did not have independent expert labels for negative examples.
+Analysts can follow a topic, search uploaded documents and export a briefing. The score helps prioritize review. It can mistake publicity for an emerging trend, and the team did not have independent expert labels for negative examples.
 
 ## How it works
 
 The Go services collect papers, preprints, patents and news, then remove duplicate records before counting publications. A [logistic regression model](scripts/weak-signal/train.py) combines publication history, research activity, discussion and technology maturity. A separate check evaluates the citations. The [source coverage tests](backend/main-service/internal/application/trend_live_source_coverage_test.go) cover cases where one catalog misses research indexed elsewhere.
-
-[![How the React dashboard, collection services, models and data stores connect](docs/architecture.png)](docs/ARCHITECTURE.md)
 
 ## Run the radar without a local GPU
 
